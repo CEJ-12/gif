@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abreme</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh; overflow-x: hidden; text-align: center;
+    background: #0d2340; color: #fff8ec; font-family: Nunito, sans-serif;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  h1, h2 { font-family: "Mountains of Christmas", cursive; }
+  [hidden] { display: none !important; }
+
+  #sobre {
+    display: block; position: relative; width: min(100%, 340px); aspect-ratio: 3 / 2; margin: 28vh auto 16px;
+    border: 0; border-radius: 10px; background: #b3202e; color: #fff8ec; cursor: pointer;
+    box-shadow: 0 14px 30px #0008; font: 700 2.3rem "Mountains of Christmas", cursive;
+  }
+  #sobre::before { content: ""; position: absolute; inset: 0 0 45%; background: #8f1622; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  #sobre span { position: absolute; left: 0; right: 0; bottom: 14px; }
+
+  .carta { max-width: 560px; margin: 0 auto; padding: 22px 14px; border-radius: 12px; background: #fff8ec; color: #3b2418; animation: abrir .8s ease; }
+  @keyframes abrir { from { opacity: 0; transform: scaleY(.1); } }
+  .carta h2 { font-size: 2.4rem; color: #b3202e; }
+  .bloque { display: grid; gap: 10px; align-items: center; margin-top: 24px; text-align: left; font-size: .95rem; line-height: 1.55; }
+  .izq { grid-template-columns: 42% 1fr; }
+  .der { grid-template-columns: 1fr 42%; }
+  .dos { grid-template-columns: 27% 1fr 27%; text-align: center; font-size: .88rem; }
+  .marco { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; border: 3px solid #d9a520; background: #e8d9c0; font-size: .75rem; }
+
+  .arbol { max-width: 560px; margin: 36px auto 0; }
+  .arbol h2 { font-size: 2.2rem; color: #ffd56b; }
+  svg { width: 100%; height: auto; }
+  .toque { cursor: pointer; outline: none; }
+  .toque:hover, .toque:focus-visible { filter: drop-shadow(0 0 10px #fff3a0); }
+  .luz { animation: brillar 1.4s ease-in-out infinite alternate; }
+  .luz:nth-of-type(even) { animation-delay: -.7s; }
+  @keyframes brillar { to { opacity: .25; } }
+
+  dialog { margin: auto; width: min(92vw, 420px); max-height: 85dvh; border: 0; border-radius: 12px; padding: 14px; background: #fff8ec; color: #3b2418; text-align: center; }
+  dialog::backdrop { background: #000c; }
+  dialog img { width: 100%; max-height: 55dvh; object-fit: contain; }
+  dialog p { margin: 10px 0; line-height: 1.5; }
+  dialog button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #b3202e; color: #fff; font: 700 1rem Nunito, sans-serif; }
+
+  .nieve { position: fixed; top: -5vh; color: #fff; opacity: .6; pointer-events: none; animation: caer linear infinite; }
+  @keyframes caer { to { transform: translateY(110vh); } }
+  @media (prefers-reduced-motion: reduce) { .nieve, .luz, .carta { animation: none; } .nieve { display: none; } }
+
+  body { background: radial-gradient(circle at 50% 20%, #1f4a78, #0d2340 55%, #050d1c) fixed; }
+
+  /* Carta de papel antiguo arrugado */
+  .carta {
+    position: relative; padding: 34px 18px 70px; border-radius: 0; font-family: Caveat, cursive;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, #7a4a1c99 100%),
+      radial-gradient(circle at 85% 12%, #8b5a2b55, transparent 14%),
+      radial-gradient(circle at 10% 70%, #8b5a2b40, transparent 18%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='7'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      #f1ddb0;
+    background-blend-mode: multiply;
+    clip-path: polygon(0 .6%,8% 0,19% .5%,33% .1%,47% .7%,62% 0,78% .6%,91% .1%,100% .7%,98.5% 14%,100% 29%,99% 47%,100% 63%,98% 80%,100% 99%,88% 100%,73% 99.3%,58% 100%,41% 99.4%,27% 100%,12% 99.2%,0 100%,1.5% 84%,0 68%,1% 49%,0 33%,1.8% 17%);
+  }
+  .carta h2 { font-size: 2.8rem; text-shadow: 1px 2px 0 #0002; }
+  .carta h2::after { content: "❦"; display: block; font-size: 1.4rem; color: #8b5a2b; }
+  .carta::after { content: "♥"; position: absolute; bottom: 14px; right: 26px; width: 48px; height: 48px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #d9404f, #7d0f1b); color: #ffd9d9; font: 1.6rem/48px serif; box-shadow: 0 3px 6px #0006; }
+  .bloque p { font-size: 1.25rem; line-height: 1.25; }
+  .dos p { font-size: 1.1rem; }
+
+  /* Fotos tipo polaroid con cinta */
+  .marco { border: solid #fffaf0; border-width: 5px 5px 16px; border-radius: 2px; box-shadow: 0 6px 12px #3b241866; transform: rotate(-3deg); }
+  .der .marco { transform: rotate(3deg); }
+  .dos .marco:last-child { transform: rotate(4deg); }
+  .bloque { position: relative; }
+  .izq::before, .der::before { content: ""; position: absolute; top: -8px; left: 13%; z-index: 1; width: 60px; height: 18px; background: #e8d28bb3; transform: rotate(-8deg); }
+  .der::before { left: auto; right: 13%; transform: rotate(9deg); }
+</style>
+</head>
+<body>
+
+<button id="sobre"><span>Para Mayra ❤️</span></button>
+<p id="pista">Toca el sobre para abrirlo</p>
+
+<main id="contenido" hidden>
+  <!-- ===== CARTA: cambia los textos y las rutas (src) ===== -->
+  <section class="carta">
+    <h2>Para Mayra</h2>
+
+    <div class="bloque izq">
+      <img class="marco" src="fotos/paseo-vista.jpeg" alt="Paseo juntos con vista a la ciudad">
+      <p>Mi amor, desde que llegaste a mi vida todo tiene más luz. Esta Navidad quiero recordarte lo mucho que significas para mí.</p>
+    </div>
+
+    <div class="bloque der">
+      <p>Todavía pienso en nuestros primeros momentos juntos, en las risas y en esos nervios bonitos que me hacías sentir.</p>
+      <img class="marco" src="fotos/selfie-juntos.jpeg" alt="Selfie de los dos">
+    </div>
+
+    <div class="bloque dos">
+      <img class="marco" src="fotos/navidad-juntos.jpeg" alt="Celebrando Navidad juntos">
+      <p>Contigo cada día normal se vuelve especial. Gracias por quererme así.</p>
+      <img class="marco" src="fotos/noche-navidad.jpeg" alt="Noche de Navidad juntos">
+    </div>
+
+    <div class="bloque izq">
+      <img class="marco" src="fotos/cena-juntos.jpeg" alt="Cena juntos">
+      <p>Gracias por apoyarme, por escucharme y por quedarte a mi lado en los días buenos y en los difíciles.</p>
+    </div>
+
+    <div class="bloque der">
+      <p>Quiero seguir sumando Navidades, viajes y recuerdos contigo. Te amo con todo mi corazón.</p>
+      <img class="marco" src="fotos/cena-ella.jpeg" alt="Mayra en una cena">
+    </div>
+  </section>
+
+  <!-- ===== ÁRBOL ===== -->
+  <section class="arbol">
+    <h2>Tu árbol de Navidad</h2>
+    <p>Toca la estrella y las 4 bolitas doradas ✨</p>
+    <svg viewBox="0 0 400 495">
+      <g id="deco" style="pointer-events:none"></g>
+
+      <g fill="#ffcc33" stroke="#fff3c4" stroke-width="3">
+        <circle class="toque" tabindex="0" role="button" aria-label="Bolita 1" data-r="0" cx="190" cy="160" r="20"/>
+        <circle class="toque" tabindex="0" role="button" aria-label="Bolita 2" data-r="1" cx="245" cy="265" r="20"/>
+        <circle class="toque" tabindex="0" role="button" aria-label="Bolita 3" data-r="2" cx="130" cy="355" r="20"/>
+        <circle class="toque" tabindex="0" role="button" aria-label="Bolita 4" data-r="3" cx="265" cy="400" r="20"/>
+      </g>
+
+      <polygon class="toque" tabindex="0" role="button" aria-label="Estrella" data-r="4" fill="#ffd56b"
+        points="200,12 211,42 243,43 218,63 227,94 200,76 173,94 182,63 157,43 189,42"/>
+    </svg>
+  </section>
+</main>
+
+<dialog id="visor">
+  <img id="grande" alt="Nuestro recuerdo">
+  <p id="texto"></p>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+
+<script>
+  // ===== BOLITAS Y ESTRELLA: cambia la ruta y el texto =====
+  const recuerdos = [
+    { foto: "fotos/selfie-arbol.jpeg", texto: "Una Navidad para recordar \u2764\ufe0f" },
+    { foto: "fotos/paseo-luces.jpeg", texto: "Juntos entre luces y recuerdos." },
+    { foto: "fotos/cena-juntos.jpeg", texto: "Una cena bonita contigo." },
+    { foto: "fotos/celebracion-globos.jpeg", texto: "Celebrando nuestros momentos." },
+    { foto: "fotos/noche-navidad.jpeg", texto: "T\u00fa eres mi estrella. \u00a1Feliz Navidad, Mayra! \u2b50" }
+  ];
+  const $ = id => document.getElementById(id);
+
+  $("sobre").onclick = () => {
+    $("sobre").hidden = $("pista").hidden = true;
+    $("contenido").hidden = false;
+    window.scrollTo(0, 0);
+  };
+
+  document.querySelectorAll(".toque").forEach(el => {
+    const abrir = () => {
+      const r = recuerdos[el.dataset.r];
+      $("grande").src = r.foto;
+      $("texto").textContent = r.texto;
+      $("visor").showModal();
+    };
+    el.onclick = abrir;
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
+  });
+
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("span");
+    c.className = "nieve";
+    c.textContent = "❄";
+    c.style.left = Math.random() * 96 + "vw";
+    c.style.fontSize = 8 + Math.random() * 12 + "px";
+    c.style.animationDuration = 7 + Math.random() * 8 + "s";
+    c.style.animationDelay = -Math.random() * 15 + "s";
+    document.body.appendChild(c);
+  }
+
+  // ===== Dibujo del árbol =====
+  let semilla = 7;
+  const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
+  const ancho = y => 8 + (y - 55) * .43;
+  let d = `<defs>${[["r","#ff6b74","#8e0f1e"],["a","#8fd8ff","#14517f"],["p","#fff","#8d9bb0"],["m","#e59bff","#5c1c7a"]]
+    .map(([id,c1,c2]) => `<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`).join("")}</defs>
+    <ellipse cx="205" cy="480" rx="185" ry="16" fill="#eaf4ff"/>
+    <path d="M182 420L218 420L228 482L172 482Z" fill="#5b3419"/>`;
+
+  // Silueta irregular
+  const izq = [], der = [];
+  for (let y = 75, i = 0; y <= 440; y += 14, i++) {
+    const extra = i % 3 == 2 ? azar(8, 20) : azar(-16, 0);
+    izq.push(`${200 - ancho(y) - extra},${y + azar(-5, 9)}`);
+    der.unshift(`${200 + ancho(y) + (i % 3 == 1 ? azar(8, 22) : azar(-16, 0))},${y + azar(-5, 9)}`);
+  }
+  d += `<polygon fill="#0c432b" points="200,55 ${izq.join(" ")} 150,438 205,448 260,436 ${der.join(" ")}"/>`;
+
+  // Agujas de pino
+  const verdes = ["#0f5232", "#1b7443", "#2c8f52", "#54a866"];
+  for (let i = 0; i < 1300; i++) {
+    const y = 62 + Math.sqrt(azar(0, 1)) * 378;
+    const lado = azar(-1, 1), x = 200 + lado * ancho(y);
+    d += `<path d="M${x} ${y}l${lado * 14 + azar(-7, 7)} ${azar(1, 13)}" stroke="${verdes[Math.floor(azar(0, 4))]}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+
+  // Guirnaldas
+  ["M158 130Q205 175 255 150", "M115 225Q215 215 290 285", "M92 320Q150 400 320 330", "M50 405Q210 455 350 405"].forEach((p, i) => {
+    d += `<path d="${p}" fill="none" stroke="${i % 2 ? "#b81d31" : "#d9a520"}" stroke-width="7" stroke-linecap="round"/>
+      <path d="${p}" fill="none" stroke="#fff0b8" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>`;
+  });
+
+  // Bolas, lazos y luces
+  [[215,105,9,"r"],[172,128,7,"p"],[228,192,11,"a"],[150,232,12,"r"],[190,255,8,"m"],[292,318,11,"p"],[212,325,13,"r"],[95,362,10,"a"],[178,405,12,"m"],[82,425,11,"r"],[322,410,13,"a"],[240,355,7,"p"]]
+    .forEach(([x,y,r,c]) => d += `<rect x="${x-3}" y="${y-r-4}" width="6" height="6" fill="#d9a520"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/>`);
+  [[180,215],[280,370],[120,295]].forEach(([x,y]) =>
+    d += `<path d="M${x} ${y}l-14-9v18zl14-9v18zm0 0l-8 18m8-18l9 18" fill="#d62839" stroke="#d62839" stroke-width="3"/>`);
+  const colores = ["#fff3a0", "#ff8fa3", "#8fe3ff", "#b8ff9a"];
+  for (let i = 0; i < 38; i++) {
+    const y = azar(85, 430), x = 200 + azar(-.9, .9) * ancho(y), c = colores[i % 4];
+    d += `<g class="luz" style="animation-delay:-${azar(0, 2)}s"><circle cx="${x}" cy="${y}" r="8" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/></g>`;
+  }
+
+  // Regalos
+  [[55,445,52,36,"#b81d31"],[104,458,34,25,"#2b6cb0"],[262,450,40,32,"#7b3fa0"],[298,440,54,42,"#1f8a5b"]].forEach(([x,y,w,h,c]) =>
+    d += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}M${x+w/2} ${y}q-18-18-3-13t3 13q18-18 3-13t-3 13" stroke="#ffd56b" stroke-width="4" fill="none"/>`);
+  document.getElementById("deco").innerHTML = d;
+</script>
+</body>
+</html>
